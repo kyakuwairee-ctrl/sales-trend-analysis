@@ -1,0 +1,21 @@
+REATE TABLE online_sales (
+    order_id INT,
+    order_date DATE,
+    amount DECIMAL(10,2),
+    product_id INT
+);
+
+INSERT INTO online_sales VALUES
+(1, '2024-01-05', 1500000, 101),
+(2, '2024-01-20', 1000000, 102),
+(3, '2024-02-10', 400000, 103),
+(4, '2024-02-25', 250000, 104);
+
+SELECT
+    CAST(strftime('%Y', order_date) AS INT) AS year,
+    CAST(strftime('%m', order_date) AS INT) AS month,
+    SUM(amount) AS total_revenue,
+    COUNT(DISTINCT order_id) AS order_volume
+FROM online_sales
+GROUP BY year, month
+ORDER BY year, month;
